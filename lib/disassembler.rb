@@ -77,6 +77,7 @@ module Disassembler
 
     newline_after = cmd = nil
 
+    cmd =
     case (current_word & 0o170000)
     when 0o000000 then
       case (current_word & 0o177000)
@@ -84,227 +85,167 @@ module Disassembler
         case (current_word & 0o177700)
         when 0o000000 then
           case (current_word)
-          when 0o000000 then cmd = 'HALT'
-          when 0o000001 then cmd = 'WAIT'
-          when 0o000002 then cmd = 'RTI'
-          when 0o000003 then cmd = 'BPT'
-          when 0o000004 then cmd = 'IOT'
-          when 0o000005 then cmd = 'RESET'
-          when 0o000006 then cmd = 'RTT'
+          when 0o000000 then 'HALT'
+          when 0o000001 then 'WAIT'
+          when 0o000002 then 'RTI'
+          when 0o000003 then 'BPT'
+          when 0o000004 then 'IOT'
+          when 0o000005 then 'RESET'
+          when 0o000006 then 'RTT'
           end
         when 0o000100 then
-          cmd = ____DD('JMP', current_word)
           newline_after = true
+          ____DD('JMP', current_word)
         when 0o000200 then
           case (current_word)
           when (0o000200..0o000206) then
-            cmd = [ 'RTS', parse_operand(current_word & 0o7) ]
             newline_after = true
+            [ 'RTS', parse_operand(current_word & 0o7) ]
           when 0o000207 then
-            cmd = 'RET'
             newline_after = true
-          when 0o000240 then cmd = 'NOP'
-          when 0o000241 then cmd = 'CLC'
-          when 0o000242 then cmd = 'CLV'
-          when 0o000244 then cmd = 'CLZ'
-          when 0o000250 then cmd = 'CLN'
-          when 0o000257 then cmd = 'CCC'
-          when 0o000261 then cmd = 'SEC'
-          when 0o000262 then cmd = 'SEV'
-          when 0o000264 then cmd = 'SEZ'
-          when 0o000270 then cmd = 'SEN'
-          when 0o000277 then cmd = 'SCC'
+            'RET'
+          when 0o000240 then 'NOP'
+          when 0o000241 then 'CLC'
+          when 0o000242 then 'CLV'
+          when 0o000244 then 'CLZ'
+          when 0o000250 then 'CLN'
+          when 0o000257 then 'CCC'
+          when 0o000261 then 'SEC'
+          when 0o000262 then 'SEV'
+          when 0o000264 then 'SEZ'
+          when 0o000270 then 'SEN'
+          when 0o000277 then 'SCC'
           end
-        when 0o000300 then
-          cmd = ____DD('SWAB', current_word)
+        when 0o000300 then ____DD('SWAB', current_word)
         when 0o000400, 0o000500, 0o000600, 0o000700 then
-          cmd = ___XXX('BR', current_word)
           newline_after = true
+          ___XXX('BR', current_word)
         end
       when 0o001000 then
         case (current_word & 0o177400)
-        when 0o001000 then
-          cmd = ___XXX('BNE', current_word)
-        when 0o001400 then
-          cmd = ___XXX('BEQ', current_word)
+        when 0o001000 then ___XXX('BNE', current_word)
+        when 0o001400 then ___XXX('BEQ', current_word)
         end
       when 0o002000 then
         case (current_word & 0o177400)
-        when 0o002000 then
-          cmd = ___XXX('BGE', current_word)
-        when 0o002400 then
-          cmd = ___XXX('BLT', current_word)
+        when 0o002000 then ___XXX('BGE', current_word)
+        when 0o002400 then ___XXX('BLT', current_word)
         end
       when 0o003000 then
         case (current_word & 0o177400)
-        when 0o003000 then
-          cmd = ___XXX('BGT', current_word)
-        when 0o003400 then
-          cmd = ___XXX('BLE', current_word)
+        when 0o003000 then ___XXX('BGT', current_word)
+        when 0o003400 then ___XXX('BLE', current_word)
         end
       when 0o004000 then # JSR - 004RDD
         r = (current_word >> 6) & 0o7
 
-        if r == 7 then
-          cmd = ____DD('CALL', current_word)
-        else
-          cmd = ___RDD('JSR', current_word)
+        if r == 7 then ____DD('CALL', current_word)
+        else ___RDD('JSR', current_word)
         end
       when 0o005000 then
         case (current_word & 0o177700)
-        when 0o005000 then
-          cmd = ____DD('CLR', current_word)
-        when 0o005100 then
-          cmd = ____DD('COM', current_word)
-        when 0o005200 then
-          cmd = ____DD('INC', current_word)
-        when 0o005300 then
-          cmd = ____DD('DEC', current_word)
-        when 0o005400 then
-          cmd = ____DD('NEG', current_word)
-        when 0o005500 then
-          cmd = ____DD('ADC', current_word)
-        when 0o005600 then
-          cmd = ____DD('SBC', current_word)
-        when 0o005700 then
-          cmd = ____DD('TST', current_word)
+        when 0o005000 then ____DD('CLR', current_word)
+        when 0o005100 then ____DD('COM', current_word)
+        when 0o005200 then ____DD('INC', current_word)
+        when 0o005300 then ____DD('DEC', current_word)
+        when 0o005400 then ____DD('NEG', current_word)
+        when 0o005500 then ____DD('ADC', current_word)
+        when 0o005600 then ____DD('SBC', current_word)
+        when 0o005700 then ____DD('TST', current_word)
         end
-      when 0o006000 then
+      when 0o006000 then 
         case (current_word & 0o177700)
-        when 0o006000 then
-          cmd = ____DD('ROR', current_word)
-        when 0o006100 then
-          cmd = ____DD('ROL', current_word)
-        when 0o006200 then
-          cmd = ____DD('ASR', current_word)
-        when 0o006300 then
-          cmd = ____DD('ASL', current_word)
-        when 0o006400 then
-          cmd = [ 'MARK', (current_word & 0o77).to_s(8) ]
-        when 0o006500 then
-          cmd = ____DD('MFPI', current_word)
-        when 0o006600 then
-          cmd = ____DD('MTPI', current_word)
-        when 0o006700 then
-          cmd = ____DD('SXT', current_word)
+        when 0o006000 then ____DD('ROR', current_word)
+        when 0o006100 then ____DD('ROL', current_word)
+        when 0o006200 then ____DD('ASR', current_word)
+        when 0o006300 then ____DD('ASL', current_word)
+        when 0o006400 then [ 'MARK', (current_word & 0o77).to_s(8) ]
+        when 0o006500 then ____DD('MFPI', current_word)
+        when 0o006600 then ____DD('MTPI', current_word)
+        when 0o006700 then ____DD('SXT', current_word)
         end
       when 0o007000 then
         # Not used
       end
-    when 0o010000 then
-      cmd = __SSDD('MOV', current_word)
-    when 0o020000 then
-      cmd = __SSDD('CMP', current_word)
-    when 0o030000 then
-      cmd = __SSDD('BIT', current_word)
-    when 0o040000 then
-      cmd = __SSDD('BIC', current_word)
-    when 0o050000 then
-      cmd = __SSDD('BIS', current_word)
-    when 0o060000 then
-      cmd = __SSDD('ADD', current_word)
+    when 0o010000 then __SSDD('MOV', current_word)
+    when 0o020000 then __SSDD('CMP', current_word)
+    when 0o030000 then __SSDD('BIT', current_word)
+    when 0o040000 then __SSDD('BIC', current_word)
+    when 0o050000 then __SSDD('BIS', current_word)
+    when 0o060000 then __SSDD('ADD', current_word)
     when 0o070000 then
       case (current_word & 0o177000)
-      when 0o074000 then
-        cmd = ___RDD('XOR', current_word)
+      when 0o074000 then ___RDD('XOR', current_word)
       when 0o077000 then
-        address = (start_address + @current_offset + 2 - ((current_word & 0o77) * 2))
-        cmd = [ 'SOB', parse_operand((current_word >> 6) & 0o7), address_or_label(address) ]
         newline_after = true
+        address = (start_address + @current_offset + 2 - ((current_word & 0o77) * 2))
+        [ 'SOB', parse_operand((current_word >> 6) & 0o7), address_or_label(address) ]
       end
     when 0o100000 then
       case (current_word & 0o177000)
       when 0o100000 then
         case (current_word & 0o177400)
-        when 0o100000 then
-          cmd = ___XXX('BPL', current_word)
-        when 0o100400 then
-          cmd = ___XXX('BMI', current_word)
+        when 0o100000 then ___XXX('BPL', current_word)
+        when 0o100400 then ___XXX('BMI', current_word)
         end
       when 0o101000 then
         case (current_word & 0o177400)
-        when 0o101000 then
-          cmd = ___XXX('BHI', current_word)
-        when 0o101400 then #
-          cmd = ___XXX('BLOS', current_word)
+        when 0o101000 then ___XXX('BHI',  current_word)
+        when 0o101400 then ___XXX('BLOS', current_word)
         end
       when 0o102000 then
         case (current_word & 0o177400)
-        when 0o102000 then
-          cmd = ___XXX('BVC', current_word)
-        when 0o102400 then
-          cmd = ___XXX('BVS', current_word)
+        when 0o102000 then ___XXX('BVC', current_word)
+        when 0o102400 then ___XXX('BVS', current_word)
         end
       when 0o103000 then
         case (current_word & 0o177400)
         when 0o103000 then
           if @previous_command =~ /^CMP/i then # Immediately after comparison, BHIS makes better sense than BCC
-            cmd = ___XXX('BHIS', current_word)
+            ___XXX('BHIS', current_word)
           else
-            cmd = ___XXX('BCC', current_word)
+            ___XXX('BCC', current_word)
           end
         when 0o103400 then
           if @previous_command =~ /^CMP/i then # Immediately after comparison, BLO makes better sense than BCS
-            cmd = ___XXX('BLO', current_word)
+            ___XXX('BLO', current_word)
           else
-            cmd = ___XXX('BCS', current_word)
+            ___XXX('BCS', current_word)
           end
         end
       when 0o104000 then
         oper = (current_word & 0o377).to_s(8)
         case (current_word & 0o104400)
-        when 0o104000 then
-          cmd = [ 'EMT', oper ]
-        when 0o104400 then
-          cmd = [ 'TRAP', oper ]
+        when 0o104000 then [ 'EMT', oper ]
+        when 0o104400 then [ 'TRAP', oper ]
         end
       when 0o105000 then
         case (current_word & 0o177700)
-        when 0o105000 then
-          cmd = ____DD('CLRB', current_word)
-        when 0o105100 then
-          cmd = ____DD('COMB', current_word)
-        when 0o105200 then
-          cmd = ____DD('INCB', current_word)
-        when 0o105300 then
-          cmd = ____DD('DECB', current_word)
-        when 0o105400 then
-          cmd = ____DD('NEGB', current_word)
-        when 0o105500 then
-          cmd = ____DD('ADCB', current_word)
-        when 0o105600 then
-          cmd = ____DD('SBCB', current_word)
-        when 0o105700 then
-          cmd = ____DD('TSTB', current_word)
+        when 0o105000 then ____DD('CLRB', current_word)
+        when 0o105100 then ____DD('COMB', current_word)
+        when 0o105200 then ____DD('INCB', current_word)
+        when 0o105300 then ____DD('DECB', current_word)
+        when 0o105400 then ____DD('NEGB', current_word)
+        when 0o105500 then ____DD('ADCB', current_word)
+        when 0o105600 then ____DD('SBCB', current_word)
+        when 0o105700 then ____DD('TSTB', current_word)
         end
       when 0o106000 then
         case (current_word & 0o177700)
-        when 0o106000 then
-          cmd = ____DD('RORB', current_word)
-        when 0o106100 then
-          cmd = ____DD('ROLB', current_word)
-        when 0o106200 then
-          cmd = ____DD('ASRB', current_word)
-        when 0o106300 then
-          cmd = ____DD('ASLB', current_word)
-        when 0o106400 then
-          cmd = ____DD('MTPS', current_word)
-        when 0o106700 then
-          cmd = ____DD('MFPS', current_word)
+        when 0o106000 then ____DD('RORB', current_word)
+        when 0o106100 then ____DD('ROLB', current_word)
+        when 0o106200 then ____DD('ASRB', current_word)
+        when 0o106300 then ____DD('ASLB', current_word)
+        when 0o106400 then ____DD('MTPS', current_word)
+        when 0o106700 then ____DD('MFPS', current_word)
         end
       end
-    when 0o110000 then
-      cmd = __SSDD('MOVB', current_word)
-    when 0o120000 then
-      cmd = __SSDD('CMPB', current_word)
-    when 0o130000 then
-      cmd = __SSDD('BITB', current_word)
-    when 0o140000 then
-      cmd = __SSDD('BICB', current_word)
-    when 0o150000 then
-      cmd = __SSDD('BISB', current_word)
-    when 0o160000 then
-      cmd = __SSDD('SUB', current_word)
+    when 0o110000 then __SSDD('MOVB', current_word)
+    when 0o120000 then __SSDD('CMPB', current_word)
+    when 0o130000 then __SSDD('BITB', current_word)
+    when 0o140000 then __SSDD('BICB', current_word)
+    when 0o150000 then __SSDD('BISB', current_word)
+    when 0o160000 then __SSDD('SUB',  current_word)
     end
 
     case cmd
