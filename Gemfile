@@ -1,5 +1,5 @@
 source 'https://rubygems.org'
-ruby '3.4.1'
+ruby '3.4.13'
 
 gem 'wavefile', '~> 1'
 gem 'term-ansicolor'
