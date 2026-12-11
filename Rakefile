@@ -39,9 +39,10 @@ task :console, [:script] do |_t, args|
   }
   require 'irb'
   require 'irb/completion'
-
   # set the optional script to run
   IRB.conf[:SCRIPT] = args.script
+  ::ARGV.pop # Do not allow IRB to grab Rake's parameter
+  IRB::StartupMessage.display rescue nil
   IRB.start
 
   # return the $LOAD_PATH to it's original state
