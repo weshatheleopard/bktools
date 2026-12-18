@@ -1,6 +1,5 @@
 require 'wavefile'
-require 'term/ansicolor'
-include Term::ANSIColor
+require 'colorize'
 
 class MagWriter
   attr_accessor :bk_file

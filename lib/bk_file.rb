@@ -1,5 +1,4 @@
-require 'term/ansicolor'
-include Term::ANSIColor
+require 'colorize'
 
 require 'disassembler'
 include Disassembler

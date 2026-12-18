@@ -1,5 +1,4 @@
-require 'term/ansicolor'
-include Term::ANSIColor
+require 'colorize'
 
 require 'mfm_track'
 

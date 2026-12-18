@@ -2,7 +2,7 @@ source 'https://rubygems.org'
 ruby file: ".ruby-version"
 
 gem 'wavefile', '~> 1'
-gem 'term-ansicolor'
+gem 'colorize'
 
 # Development dependencies.
 group :development, :test do

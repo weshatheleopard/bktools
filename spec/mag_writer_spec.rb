@@ -34,35 +34,3 @@ RSpec.describe MagWriter do
   end
 
 end
-
-
-
-
-=begin
-
-  def initialize(bk_file)
-    @bk_file = bk_file
-  end
-
-  def save(filename)
-    write_to_buffer
-    save_buffer(filename)
-  end
-
-  def write_to_buffer
-    @buffer = WaveFile::Buffer.new([ ], WaveFile::Format.new(:mono, :pcm_16, 44100))
-
-    header_array = Tools::word_to_byte_array(@bk_file.start_address) +
-                     Tools::word_to_byte_array(@bk_file.length) +
-                     @bk_file.name.each_byte.to_a
-
-    write_marker(0o10000)
-    write_marker(8)
-    write_byte_sequence(header_array)
-    write_marker(8)
-    write_byte_sequence(@bk_file.body)
-    write_byte_sequence(Tools::word_to_byte_array(@bk_file.compute_checksum))
-    write_marker(256, 256)
-  end
-
-=end

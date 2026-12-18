@@ -1,10 +1,9 @@
 require 'wavefile'
+require 'colorize'
+
 require 'waveform_fixer'
 require 'tape_splitter'
 require 'help7'
-
-require 'term/ansicolor'
-include Term::ANSIColor
 
 class TapeReader
   include WaveformFixer
@@ -272,11 +271,12 @@ attr_accessor :debug_bytes
     read_bytes_with_marker(@header_array, 20)
 
     @bk_file.start_address, @bk_file.length, @bk_file.name = @header_array.map{ |e| e.chr }.join.unpack("S<S<a16")
+    @bk_file.name.force_encoding('KOI8-R')
 
     debug(5) { "Header data read successfully".green }
     debug(7) { ' * '.blue.bold + "Start address : #{Tools::octal(@bk_file.start_address).bold}" }
     debug(7) { ' * '.blue.bold + "File length   : #{Tools::octal(@bk_file.length).bold}" }
-    debug(7) { ' * '.blue.bold + 'File name     :' + '['.yellow + @bk_file.name.bold + ']'.yellow }
+    debug(7) { ' * '.blue.bold + 'File name     :' + '['.yellow + @bk_file.name.bold.on_blue + ']'.yellow }
   end
 
   def read

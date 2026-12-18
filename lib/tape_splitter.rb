@@ -1,7 +1,5 @@
 require 'wavefile'
-
-require 'term/ansicolor'
-include Term::ANSIColor
+require 'colorize'
 
 module TapeSplitter
   DISCREPANCY = 4      # Allowed number of samples difference in pilot squence
